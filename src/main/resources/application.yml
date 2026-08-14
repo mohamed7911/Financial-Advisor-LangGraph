@@ -1,0 +1,35 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: finadvisor
+
+ollama:
+  cloud:
+    base-url: ${OLLAMA_BASE_URL:https://ollama.com/v1}
+    api-key: ${OLLAMA_API_KEY:}
+    model: ${OLLAMA_MODEL:gpt-oss:20b-cloud}
+    timeout-seconds: ${OLLAMA_TIMEOUT_SECONDS:60}
+
+marketdata:
+  alphavantage:
+    base-url: ${ALPHAVANTAGE_BASE_URL:https://www.alphavantage.co}
+    api-key: ${ALPHAVANTAGE_API_KEY:}
+    cache-ttl-minutes: ${ALPHAVANTAGE_CACHE_TTL_MINUTES:20}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.example.finadvisor: INFO

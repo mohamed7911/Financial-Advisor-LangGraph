@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+.vscode/
+k8s/secret.yaml
+.DS_Store
